@@ -10,14 +10,15 @@ import { site } from "@/lib/site";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — Mário Reis" },
+      { title: "Contact — Alex Nebo" },
       {
         name: "description",
         content: "Start a project or ask a question. Based in Madeira, Portugal — available worldwide.",
       },
-      { property: "og:title", content: "Contact — Mário Reis" },
+      { property: "og:title", content: "Contact — Alex Nebo" },
       { property: "og:description", content: "Let's build something exceptional." },
     ],
+    links: [{ rel: "canonical", href: `${site.url}/contact` }],
   }),
   component: Contact,
 });
@@ -51,7 +52,7 @@ function Contact() {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form));
@@ -70,12 +71,23 @@ function Contact() {
 
     setErrors({});
     setSubmitting(true);
-    // Static site: simulate a send. Wire to a backend / email service later.
-    setTimeout(() => {
-      setSubmitting(false);
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(parsed.data),
+      });
+
+      if (!res.ok) throw new Error("Send failed");
+
       form.reset();
       toast.success("Message sent — I'll be in touch within 48 hours.");
-    }, 700);
+    } catch {
+      toast.error("Something went wrong. Please try emailing directly.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (

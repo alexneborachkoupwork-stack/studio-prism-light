@@ -2,19 +2,21 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
+import { site } from "@/lib/site";
 
 export const Route = createFileRoute("/hire")({
   head: () => ({
     meta: [
-      { title: "Hire Me — Mário Reis" },
+      { title: "Hire Me — Alex Nebo" },
       {
         name: "description",
         content:
           "Book a discovery call or start a project. Architecture, visualization, branding, and AI creative solutions.",
       },
-      { property: "og:title", content: "Hire Me — Mário Reis" },
+      { property: "og:title", content: "Hire Me — Alex Nebo" },
       { property: "og:description", content: "Ready to bring your vision to life?" },
     ],
+    links: [{ rel: "canonical", href: `${site.url}/hire` }],
   }),
   component: Hire,
 });

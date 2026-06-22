@@ -1,27 +1,30 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import heroImg from "@/assets/hero.jpg";
 import { Reveal } from "@/components/Reveal";
+import { HeroScrollShowcase } from "@/components/HeroScrollShowcase";
 import { site } from "@/lib/site";
 import { projects, services, processSteps, testimonials } from "@/lib/content";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Mário Reis — Creative Director & Architectural Designer" },
+      { title: "Alex Nebo — Creative Director & Architectural Designer" },
       {
         name: "description",
         content:
           "Vision-first creative studio in Madeira, Portugal. Architecture, 3D visualization, brand design, and AI-powered creativity.",
       },
-      { property: "og:title", content: "Mário Reis — Creative Studio, Madeira" },
+      { property: "og:title", content: "Alex Nebo — Creative Studio, Madeira" },
       {
         property: "og:description",
         content: "Architecture, visualization, branding, and AI creative services.",
       },
-      { property: "og:image", content: heroImg },
-      { name: "twitter:image", content: heroImg },
+      ...(projects[0] ? [
+        { property: "og:image", content: `${site.url}${projects[0].image}` },
+        { name: "twitter:image", content: `${site.url}${projects[0].image}` },
+      ] : []),
     ],
+    links: [{ rel: "canonical", href: site.url }],
   }),
   component: Home,
 });
@@ -31,61 +34,8 @@ const featured = projects.slice(0, 4);
 function Home() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative flex h-screen min-h-[640px] flex-col justify-end overflow-hidden p-6 md:p-12">
-        <div className="absolute inset-0 z-0">
-          <img
-            src={heroImg}
-            alt="Minimalist architectural gallery interior with raking sunlight"
-            width={1920}
-            height={1080}
-            className="h-full w-full object-cover brightness-90 contrast-110"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/30" />
-        </div>
-
-        <div className="relative z-10 w-full max-w-6xl">
-          <div className="flex flex-col gap-6">
-            <span
-              className="reveal is-visible font-mono text-xs uppercase tracking-[0.4em] text-white/85"
-              style={{ animationDelay: "150ms" }}
-            >
-              {site.roles}
-            </span>
-            <h1
-              className="reveal is-visible text-6xl font-bold uppercase leading-[0.85] tracking-tighter text-white sm:text-7xl md:text-[9vw]"
-              style={{ animationDelay: "300ms" }}
-            >
-              Silence in
-              <br />
-              Structure.
-            </h1>
-            <p
-              className="reveal is-visible max-w-md text-sm font-light leading-relaxed text-white/85"
-              style={{ animationDelay: "450ms" }}
-            >
-              {site.positioning}
-            </p>
-            <div
-              className="reveal is-visible mt-4 flex flex-col gap-4 sm:flex-row"
-              style={{ animationDelay: "600ms" }}
-            >
-              <Link
-                to="/portfolio"
-                className="bg-white px-8 py-4 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-black transition-colors hover:bg-black hover:text-white"
-              >
-                View Portfolio
-              </Link>
-              <Link
-                to="/hire"
-                className="border border-white/40 px-8 py-4 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-white transition-colors hover:bg-white/10"
-              >
-                Hire Me
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Hero — scroll-driven showcase */}
+      <HeroScrollShowcase />
 
       {/* Featured Work */}
       <section className="px-6 py-24 md:px-12 md:py-32">
@@ -114,7 +64,11 @@ function Home() {
                     : "md:col-span-4 md:self-center";
             return (
               <Reveal key={project.slug} className={colSpan} delay={i * 80}>
-                <Link to="/portfolio" className="group block cursor-pointer">
+                <Link
+                  to="/portfolio/$slug"
+                  params={{ slug: project.slug }}
+                  className="group block cursor-pointer"
+                >
                   <div className="overflow-hidden bg-secondary">
                     <img
                       src={project.image}
@@ -161,7 +115,10 @@ function Home() {
               delay={i * 60}
               className="group flex flex-col gap-4 border-b border-r border-border p-8 transition-colors hover:bg-secondary"
             >
-              <span className="font-mono text-xs opacity-30">{service.index}</span>
+              <div className="flex items-center gap-3">
+                <service.icon className="size-4 opacity-50" aria-hidden="true" />
+                <span className="font-mono text-xs opacity-30">{service.index}</span>
+              </div>
               <h3 className="text-xl font-bold uppercase tracking-tight">{service.title}</h3>
               <p className="text-sm text-muted-foreground">{service.description}</p>
             </Reveal>
@@ -196,12 +153,28 @@ function Home() {
         <div className="grid grid-cols-1 gap-px border border-border bg-border md:grid-cols-3">
           {testimonials.map((t, i) => (
             <Reveal key={t.name} delay={i * 80} className="flex flex-col justify-between gap-8 bg-background p-8">
-              <p className="text-lg font-light leading-relaxed">“{t.review}”</p>
-              <div>
-                <p className="text-sm font-bold uppercase tracking-tight">{t.name}</p>
-                <p className="font-mono text-[10px] uppercase tracking-[0.15em] opacity-40">
-                  {t.position}, {t.company}
-                </p>
+              <p className="text-lg font-light leading-relaxed">"{t.review}"</p>
+              <div className="flex items-center gap-4">
+                {t.photo ? (
+                  <img
+                    src={t.photo}
+                    alt={t.name}
+                    className="size-10 rounded-full object-cover"
+                  />
+                ) : (
+                  <div
+                    className="flex size-10 shrink-0 items-center justify-center bg-secondary font-mono text-xs uppercase tracking-wider"
+                    aria-hidden="true"
+                  >
+                    {t.name.split(" ").map((n) => n[0]).filter(Boolean).join("").slice(0, 2)}
+                  </div>
+                )}
+                <div>
+                  <p className="text-sm font-bold uppercase tracking-tight">{t.name}</p>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.15em] opacity-40">
+                    {t.position}, {t.company}
+                  </p>
+                </div>
               </div>
             </Reveal>
           ))}

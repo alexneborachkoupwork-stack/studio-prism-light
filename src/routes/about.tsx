@@ -8,17 +8,18 @@ import { skills, software, experience, certifications } from "@/lib/content";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — Mário Reis" },
+      { title: "About — Alex Nebo" },
       {
         name: "description",
         content:
           "Multidisciplinary creative professional based in Madeira, Portugal — biography, design philosophy, skills, and software stack.",
       },
-      { property: "og:title", content: "About — Mário Reis" },
+      { property: "og:title", content: "About — Alex Nebo" },
       { property: "og:description", content: "Biography, philosophy, skills, and software stack." },
-      { property: "og:image", content: portrait },
-      { name: "twitter:image", content: portrait },
+      { property: "og:image", content: `${site.url}${portrait}` },
+      { name: "twitter:image", content: `${site.url}${portrait}` },
     ],
+    links: [{ rel: "canonical", href: `${site.url}/about` }],
   }),
   component: About,
 });
@@ -38,7 +39,7 @@ function About() {
           <div className="overflow-hidden bg-secondary">
             <img
               src={portrait}
-              alt="Portrait of Mário Reis"
+              alt="Portrait of Alex Nebo"
               loading="lazy"
               width={960}
               height={1200}

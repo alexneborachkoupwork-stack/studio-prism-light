@@ -3,19 +3,21 @@ import { ArrowRight } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { services } from "@/lib/content";
+import { site } from "@/lib/site";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services — Mário Reis" },
+      { title: "Services — Alex Nebo" },
       {
         name: "description",
         content:
           "Architectural design, BIM/CAD engineering, 3D modeling and rendering, brand and graphic design, and AI creative services.",
       },
-      { property: "og:title", content: "Services — Mário Reis" },
+      { property: "og:title", content: "Services — Alex Nebo" },
       { property: "og:description", content: "Expertise across architecture, visualization, branding, and AI." },
     ],
+    links: [{ rel: "canonical", href: `${site.url}/services` }],
   }),
   component: Services,
 });
@@ -37,7 +39,13 @@ function Services() {
               delay={(i % 3) * 70}
               className="group flex flex-col gap-6 border-b border-r border-border p-8 transition-colors hover:bg-secondary md:p-10"
             >
-              <span className="font-mono text-xs opacity-30">{service.index}</span>
+              <div className="flex items-center justify-between">
+                <service.icon
+                  className="size-5 opacity-40 transition-opacity group-hover:opacity-70"
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-xs opacity-20">{service.index}</span>
+              </div>
               <h2 className="text-2xl font-bold uppercase tracking-tight">{service.title}</h2>
               <p className="flex-1 text-sm leading-relaxed text-muted-foreground">{service.description}</p>
               <div className="flex flex-wrap gap-1.5">

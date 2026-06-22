@@ -1,14 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { site } from "@/lib/site";
-
-const footerNav = [
-  { label: "Home", to: "/" },
-  { label: "Portfolio", to: "/portfolio" },
-  { label: "Services", to: "/services" },
-  { label: "About", to: "/about" },
-  { label: "Hire Me", to: "/hire" },
-  { label: "Contact", to: "/contact" },
-] as const;
+import { site, navLinks } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -33,7 +24,7 @@ export function SiteFooter() {
         <div className="grid grid-cols-2 gap-10 font-mono text-[10px] uppercase tracking-[0.2em] sm:grid-cols-3">
           <div className="flex flex-col gap-3">
             <span className="opacity-40">Navigation</span>
-            {footerNav.map((item) => (
+            {navLinks.map((item) => (
               <Link key={item.to} to={item.to} className="transition-opacity hover:opacity-60">
                 {item.label}
               </Link>
@@ -56,7 +47,7 @@ export function SiteFooter() {
 
       <div className="mt-16 flex flex-col gap-2 border-t border-hairline pt-6 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground sm:flex-row sm:justify-between">
         <span>&copy; {new Date().getFullYear()} {site.name}</span>
-        <span>Madeira · Portugal</span>
+        <span>{site.location}</span>
       </div>
     </footer>
   );

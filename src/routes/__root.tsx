@@ -83,14 +83,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Mário Reis — Creative Director & Architectural Designer" },
+      { title: "Alex Nebo — Creative Director & Architectural Designer" },
       {
         name: "description",
         content:
           "Multidisciplinary creative studio in Madeira, Portugal — architecture, 3D visualization, brand design, and AI-powered creativity.",
       },
-      { name: "author", content: "Mário Reis" },
-      { property: "og:title", content: "Mário Reis — Creative Director & Architectural Designer" },
+      { name: "author", content: "Alex Nebo" },
+      { property: "og:title", content: "Alex Nebo — Creative Director & Architectural Designer" },
       {
         property: "og:description",
         content:
@@ -100,7 +100,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
     ],
-    links: [{ rel: "stylesheet", href: appCss }],
+    links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,

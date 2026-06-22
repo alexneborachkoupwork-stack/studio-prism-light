@@ -1,12 +1,29 @@
+import type { LucideIcon } from "lucide-react";
+import {
+  Building2,
+  Layers,
+  Ruler,
+  Box,
+  Aperture,
+  Camera,
+  Palette,
+  PenTool,
+  Sparkles,
+} from "lucide-react";
+
 import villa from "@/assets/project-villa.jpg";
 import chrome from "@/assets/project-chrome.jpg";
-import interior from "@/assets/project-interior.jpg";
-import technical from "@/assets/project-technical.jpg";
-import exterior from "@/assets/project-exterior.jpg";
+import interior from "@/assets/project-interior.png";
+import technical from "@/assets/project-technical.png";
+import exterior from "@/assets/project-exterior.png";
 import aiart from "@/assets/project-aiart.jpg";
 import brand from "@/assets/project-brand.jpg";
 import bim from "@/assets/project-bim.jpg";
 import photo from "@/assets/project-photo.jpg";
+import hero from "@/assets/hero.png";
+import rendering from "@/assets/project-rendering.jpg";
+import aivideoposter from "@/assets/project-aivideo-poster.jpg";
+import aivideo from "@/assets/project-aivideo.mp4";
 
 export type Category =
   | "Architecture"
@@ -18,7 +35,8 @@ export type Category =
   | "Photography"
   | "Brand"
   | "Graphic"
-  | "AI Art";
+  | "AI Art"
+  | "AI Video";
 
 export interface Project {
   slug: string;
@@ -29,6 +47,10 @@ export interface Project {
   client: string;
   software: string[];
   image: string;
+  video?: string; // path to an MP4 in /public — shown in hero instead of image when set
+  description: string;
+  gallery?: string[];
+  tags?: string[];
   // Layout footprint within the masonry grid (cols out of 12 + aspect ratio)
   span: "lg" | "md" | "sm" | "wide" | "tall";
   aspect: string;
@@ -44,6 +66,9 @@ export const projects: Project[] = [
     client: "Private Residence",
     software: ["Revit", "Rhino", "V-Ray"],
     image: villa,
+    description:
+      "A private coastal residence conceived as a single monolithic volume, suspended above the landscape. The design prioritizes thermal mass, controlled daylighting, and a dialogue between raw concrete and the Atlantic horizon. Visualization was produced in V-Ray with full atmospheric simulation.",
+    tags: ["Residential", "Concrete", "Coastal", "Monolithic"],
     span: "wide",
     aspect: "aspect-[16/10]",
   },
@@ -56,6 +81,9 @@ export const projects: Project[] = [
     client: "Flux Studio",
     software: ["Blender", "Midjourney", "Photoshop"],
     image: chrome,
+    description:
+      "A complete visual identity for a forward-thinking creative studio. The system is built around chromatic refraction — a living logo that shifts under different lighting conditions. AI workflows were used to prototype the conceptual direction before final execution in Blender.",
+    tags: ["Identity", "Motion", "AI-assisted", "Premium"],
     span: "sm",
     aspect: "aspect-square",
   },
@@ -68,6 +96,9 @@ export const projects: Project[] = [
     client: "Atelier Norte",
     software: ["ArchiCAD", "Corona", "Photoshop"],
     image: interior,
+    description:
+      "A multi-room residential interior in northern Portugal, designed around layered natural materials — travertine, oiled oak, and raw linen. BIM documentation enabled seamless handover to the contracting team. Corona rendered the final visualization suite used in the client pitch.",
+    tags: ["Residential", "Natural Materials", "BIM", "Warm"],
     span: "tall",
     aspect: "aspect-[4/5]",
   },
@@ -80,6 +111,9 @@ export const projects: Project[] = [
     client: "Mecano Labs",
     software: ["3ds Max", "AutoCAD", "V-Ray"],
     image: technical,
+    description:
+      "Precision 3D modeling for a series of industrial components — each model built to exact engineering tolerances with full parametric control. Delivery included a CAD package and photorealistic renders for the product catalog and pitch materials.",
+    tags: ["Industrial", "Precision", "Product", "CAD"],
     span: "md",
     aspect: "aspect-[16/9]",
   },
@@ -92,6 +126,9 @@ export const projects: Project[] = [
     client: "Costa Developments",
     software: ["Rhino", "Corona", "Photoshop"],
     image: exterior,
+    description:
+      "A luxury residential development on the Algarve coastline. The exterior concept responds to prevailing winds, solar orientation, and Mediterranean landscaping traditions. The full render suite — golden hour, overcast, and night — was used across the sales campaign.",
+    tags: ["Residential", "Coastal", "Mediterranean", "Render Suite"],
     span: "wide",
     aspect: "aspect-[16/10]",
   },
@@ -99,11 +136,14 @@ export const projects: Project[] = [
     slug: "latent-spaces",
     title: "Latent Spaces",
     category: "AI Art",
-    meta: "AI Image Generation / Video",
+    meta: "AI Image Generation / Art Direction",
     year: 2025,
     client: "Self-Initiated",
     software: ["Midjourney", "Stable Diffusion", "Runway"],
     image: aiart,
+    description:
+      "A self-initiated exploration of architectural space through AI image generation. Each image begins as a structural diagram, then passes through a custom Stable Diffusion workflow trained on brutalist and sculptural references. The resulting series blurs the boundary between design intention and generative discovery.",
+    tags: ["Experimental", "Brutalism", "Generative", "Series"],
     span: "tall",
     aspect: "aspect-[4/5]",
   },
@@ -116,6 +156,9 @@ export const projects: Project[] = [
     client: "Aethel",
     software: ["Illustrator", "InDesign", "Figma"],
     image: brand,
+    description:
+      "A full brand identity system for a premium skincare range. The visual language references minimalist Nordic design — restrained typographic hierarchy, earthy pigments, and packaging designed for zero-waste production. The guidelines document spans 80 pages covering every application context.",
+    tags: ["Skincare", "Premium", "Nordic", "Packaging"],
     span: "sm",
     aspect: "aspect-square",
   },
@@ -128,6 +171,9 @@ export const projects: Project[] = [
     client: "Ilha Construções",
     software: ["Revit", "AutoCAD", "Navisworks"],
     image: bim,
+    description:
+      "Complete BIM documentation package for a mixed-use development in Funchal. The model coordinated architectural, structural, and MEP systems across 14 floors, with clash detection run in Navisworks before each construction phase. Final deliverables included IFC exports and a full technical drawing set.",
+    tags: ["Mixed-Use", "BIM", "Coordination", "Madeira"],
     span: "md",
     aspect: "aspect-[16/9]",
   },
@@ -140,6 +186,55 @@ export const projects: Project[] = [
     client: "Editorial",
     software: ["Photoshop", "Lightroom"],
     image: photo,
+    description:
+      "An editorial photography series exploring architectural shadow as a primary compositional element. Shot across five locations in Madeira and Lisbon, the series was retouched in Photoshop to heighten contrast ratios and isolate the geometry of cast light against rendered surfaces.",
+    tags: ["Editorial", "Architecture", "Shadow", "Black & White"],
+    span: "tall",
+    aspect: "aspect-[4/5]",
+  },
+  {
+    slug: "lunar-pavilion",
+    title: "Lunar Pavilion",
+    category: "Rendering",
+    meta: "3D Rendering / Atmospheric Visualization",
+    year: 2025,
+    client: "Open Competition",
+    software: ["Rhino", "V-Ray", "Photoshop"],
+    image: rendering,
+    description:
+      "A competition rendering commission for a temporary pavilion in Lisbon's Parque das Nações. The brief required a nocturnal atmosphere with dramatic artificial lighting. V-Ray's light cache was tuned to simulate the glow of OLED panels against the Tagus riverscape. Post-production in Photoshop added atmospheric haze and reflections.",
+    tags: ["Competition", "Nocturnal", "Temporary", "Lighting"],
+    span: "wide",
+    aspect: "aspect-[16/10]",
+  },
+  {
+    slug: "forma-type",
+    title: "Forma Type",
+    category: "Graphic",
+    meta: "Graphic Design / Editorial",
+    year: 2024,
+    client: "Forma Magazine",
+    software: ["InDesign", "Illustrator", "Figma"],
+    image: hero,
+    description:
+      "Art direction and graphic design for a biannual architecture and design magazine. The layout system was built around a modular 12-column grid with generous margins and a strict typographic hierarchy. Each issue uses a single accent color — this edition: raw sienna. Delivered as press-ready PDF and digital edition.",
+    tags: ["Editorial", "Typography", "Magazine", "Grid"],
+    span: "md",
+    aspect: "aspect-[16/9]",
+  },
+  {
+    slug: "synthetic-landscapes",
+    title: "Synthetic Landscapes",
+    category: "AI Video",
+    meta: "AI Video Production / Creative Direction",
+    year: 2025,
+    client: "Self-Initiated",
+    software: ["Runway", "Midjourney", "Photoshop"],
+    image: aivideoposter,
+    video: aivideo,
+    description:
+      "A 3-minute AI video piece exploring the boundary between architectural rendering and landscape painting. Each frame began as a high-resolution Midjourney composition, then animated through Runway's motion control tools. The soundtrack was composed to match the pacing of structural reveals. Premiered at a Lisbon digital arts screening.",
+    tags: ["Video", "AI", "Experimental", "Motion"],
     span: "tall",
     aspect: "aspect-[4/5]",
   },
@@ -157,6 +252,7 @@ export const portfolioFilters = [
   "Brand",
   "Graphic",
   "AI Art",
+  "AI Video",
 ] as const;
 
 export interface Service {
@@ -164,6 +260,7 @@ export interface Service {
   title: string;
   description: string;
   items: string[];
+  icon: LucideIcon;
 }
 
 export const services: Service[] = [
@@ -173,6 +270,7 @@ export const services: Service[] = [
     description:
       "Concept development, spatial planning, and visualization for residential and commercial projects.",
     items: ["Concepts", "Planning", "Visualization"],
+    icon: Building2,
   },
   {
     index: "02",
@@ -180,6 +278,7 @@ export const services: Service[] = [
     description:
       "Holistic design of residential and commercial spaces, from material studies to lighting.",
     items: ["Residential", "Commercial", "Material studies"],
+    icon: Layers,
   },
   {
     index: "03",
@@ -187,6 +286,7 @@ export const services: Service[] = [
     description:
       "Precise technical documentation, drafting, and coordination across complex building systems.",
     items: ["Technical drawings", "Documentation", "Coordination"],
+    icon: Ruler,
   },
   {
     index: "04",
@@ -194,6 +294,7 @@ export const services: Service[] = [
     description:
       "Product, architectural, and conceptual modeling built with structural precision.",
     items: ["Product", "Architectural", "Conceptual"],
+    icon: Box,
   },
   {
     index: "05",
@@ -201,6 +302,7 @@ export const services: Service[] = [
     description:
       "Photorealistic visualization with cinematic lighting, atmosphere, and material accuracy.",
     items: ["Photoreal", "Cinematic", "Atmosphere"],
+    icon: Aperture,
   },
   {
     index: "06",
@@ -208,6 +310,7 @@ export const services: Service[] = [
     description:
       "Retouching, manipulation, and enhancement for editorial and architectural imagery.",
     items: ["Retouching", "Manipulation", "Enhancement"],
+    icon: Camera,
   },
   {
     index: "07",
@@ -215,6 +318,7 @@ export const services: Service[] = [
     description:
       "Comprehensive visual systems and identities for studios, products, and developments.",
     items: ["Identity", "Visual systems", "Guidelines"],
+    icon: Palette,
   },
   {
     index: "08",
@@ -222,6 +326,7 @@ export const services: Service[] = [
     description:
       "Print and digital assets crafted with editorial discipline and typographic rigor.",
     items: ["Print", "Digital", "Layout"],
+    icon: PenTool,
   },
   {
     index: "09",
@@ -229,6 +334,7 @@ export const services: Service[] = [
     description:
       "Custom AI workflows for image generation, video production, and creative automation.",
     items: ["AI image", "AI video", "Automation"],
+    icon: Sparkles,
   },
 ];
 
@@ -253,6 +359,7 @@ export interface Testimonial {
   position: string;
   review: string;
   project: string;
+  photo?: string;
 }
 
 export const testimonials: Testimonial[] = [

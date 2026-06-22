@@ -1,23 +1,25 @@
 import { useMemo, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Search, ArrowUpRight } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { projects, portfolioFilters } from "@/lib/content";
+import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
     meta: [
-      { title: "Portfolio — Mário Reis" },
+      { title: "Portfolio — Alex Nebo" },
       {
         name: "description",
         content:
           "Selected works across architecture, interior, 3D rendering, BIM, branding, photography, and AI art.",
       },
-      { property: "og:title", content: "Portfolio — Mário Reis" },
+      { property: "og:title", content: "Portfolio — Alex Nebo" },
       { property: "og:description", content: "A cross-disciplinary archive of selected projects." },
     ],
+    links: [{ rel: "canonical", href: `${site.url}/portfolio` }],
   }),
   component: Portfolio,
 });
@@ -102,23 +104,23 @@ function Portfolio() {
         </div>
       </div>
 
-      {/* Grid */}
+      {/* Masonry Grid */}
       <section className="px-6 py-16 md:px-12 md:py-24">
         {filtered.length === 0 ? (
           <p className="py-24 text-center font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
             No projects match your filters.
           </p>
         ) : (
-          <div className="grid grid-cols-1 gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="columns-1 gap-10 sm:columns-2 lg:columns-3">
             {filtered.map((project, i) => (
-              <Reveal key={project.slug} delay={(i % 3) * 80}>
-                <article className="group cursor-pointer">
+              <Reveal key={project.slug} delay={(i % 3) * 80} className="mb-10 break-inside-avoid">
+                <Link to="/portfolio/$slug" params={{ slug: project.slug }} className="group block">
                   <div className="overflow-hidden bg-secondary">
                     <img
                       src={project.image}
                       alt={project.title}
                       loading="lazy"
-                      className="aspect-[4/5] w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
+                      className={cn("w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105", project.aspect)}
                     />
                   </div>
                   <div className="mt-5 flex items-start justify-between">
@@ -128,7 +130,10 @@ function Portfolio() {
                         {project.meta}
                       </p>
                     </div>
-                    <span className="font-mono text-[10px] opacity-40">{project.year}</span>
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-[10px] opacity-40">{project.year}</span>
+                      <ArrowUpRight className="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </div>
                   </div>
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {project.software.map((s) => (
@@ -140,7 +145,7 @@ function Portfolio() {
                       </span>
                     ))}
                   </div>
-                </article>
+                </Link>
               </Reveal>
             ))}
           </div>
