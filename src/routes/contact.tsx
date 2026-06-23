@@ -10,13 +10,14 @@ import { site } from "@/lib/site";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — Alex Nebo" },
+      { title: "Contact Alex Nebo — Architectural Designer & Visualizer, Madeira Portugal" },
       {
         name: "description",
-        content: "Start a project or ask a question. Based in Madeira, Portugal — available worldwide.",
+        content:
+          "Contact Alex Nebo — architectural designer and 3D visualizer based in Madeira, Portugal. Enquire about architectural visualization, 3D rendering, BIM, walkthrough video, or brand design projects.",
       },
-      { property: "og:title", content: "Contact — Alex Nebo" },
-      { property: "og:description", content: "Let's build something exceptional." },
+      { property: "og:title", content: "Contact Alex Nebo — Architectural Designer, Madeira Portugal" },
+      { property: "og:description", content: "Get in touch with Alex Nebo for architectural visualization, 3D rendering, interior & exterior design, and AI creative services. Based in Madeira, available worldwide." },
     ],
     links: [{ rel: "canonical", href: `${site.url}/contact` }],
   }),

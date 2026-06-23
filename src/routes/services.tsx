@@ -29,14 +29,14 @@ export const Route = createFileRoute("/services")({
   },
   head: () => ({
     meta: [
-      { title: "Services — Alex Nebo" },
+      { title: "Services — 3D Rendering, Architectural Visualization & BIM · Alex Nebo" },
       {
         name: "description",
         content:
-          "Architectural design, BIM/CAD engineering, 3D modeling and rendering, brand and graphic design, and AI creative services.",
+          "Full-spectrum architectural design services: photorealistic 3D rendering, architectural visualization, interior & exterior design, BIM/CAD documentation, 3D walkthrough video, brand identity, and AI creative direction. Based in Madeira, Portugal.",
       },
-      { property: "og:title", content: "Services — Alex Nebo" },
-      { property: "og:description", content: "Expertise across architecture, visualization, branding, and AI." },
+      { property: "og:title", content: "Services — Architectural Visualization, 3D Rendering & BIM · Alex Nebo" },
+      { property: "og:description", content: "Photorealistic 3D rendering, architectural visualization, BIM/CAD, 3D walkthroughs, brand design, and AI creative services from Madeira, Portugal." },
     ],
     links: [{ rel: "canonical", href: `${site.url}/services` }],
   }),

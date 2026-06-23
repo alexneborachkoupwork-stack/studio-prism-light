@@ -5,10 +5,17 @@ const PROJECT_ID = "9zx30tda";
 const DATASET = "production";
 const API_VERSION = "2025-06-22";
 const CDN_HOST = `https://${PROJECT_ID}.apicdn.sanity.io`;
+const API_HOST = `https://${PROJECT_ID}.api.sanity.io`;
 
-// Uses native fetch — works in Cloudflare Workers, browsers, and Node.
-async function sanityFetch<T>(query: string, params: Record<string, unknown> = {}): Promise<T> {
-  const url = new URL(`${CDN_HOST}/v${API_VERSION}/data/query/${DATASET}`);
+// cdn=true (default) uses the Sanity CDN — fast, but may lag a few seconds after publish.
+// cdn=false hits the live API — always fresh, used for single-document lookups.
+async function sanityFetch<T>(
+  query: string,
+  params: Record<string, unknown> = {},
+  cdn = true,
+): Promise<T> {
+  const host = cdn ? CDN_HOST : API_HOST;
+  const url = new URL(`${host}/v${API_VERSION}/data/query/${DATASET}`);
   url.searchParams.set("query", query);
   for (const [k, v] of Object.entries(params)) {
     url.searchParams.set(`$${k}`, JSON.stringify(v));
@@ -132,7 +139,13 @@ const PROJECT_FIELDS = `
 
 const PROJECT_BODY_FIELDS = `
   ${PROJECT_FIELDS},
-  body[]
+  body[] {
+    ...,
+    asset->,
+    images[] { ..., asset-> },
+    file { asset-> { url } },
+    poster { ..., asset-> }
+  }
 `;
 
 export async function getProjects(): Promise<SanityProject[]> {
@@ -150,7 +163,8 @@ export async function getFeaturedProjects(): Promise<SanityProject[]> {
 export async function getProject(slug: string): Promise<SanityProject | null> {
   return sanityFetch<SanityProject | null>(
     `*[_type == "project" && slug.current == $slug][0] { ${PROJECT_BODY_FIELDS} }`,
-    { slug }
+    { slug },
+    false, // bypass CDN — always fresh after publish
   );
 }
 

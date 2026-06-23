@@ -7,14 +7,14 @@ import { site } from "@/lib/site";
 export const Route = createFileRoute("/hire")({
   head: () => ({
     meta: [
-      { title: "Hire Me — Alex Nebo" },
+      { title: "Hire Alex Nebo — Architectural Visualizer & 3D Artist, Portugal" },
       {
         name: "description",
         content:
-          "Book a discovery call or start a project. Architecture, visualization, branding, and AI creative solutions.",
+          "Hire Alex Nebo — architectural visualizer and 3D artist based in Portugal. Available for architectural rendering, interior & exterior design, BIM documentation, 3D walkthrough video, and AI creative projects. Remote worldwide.",
       },
-      { property: "og:title", content: "Hire Me — Alex Nebo" },
-      { property: "og:description", content: "Ready to bring your vision to life?" },
+      { property: "og:title", content: "Hire Alex Nebo — Architectural Visualizer & 3D Artist, Madeira Portugal" },
+      { property: "og:description", content: "Book Alex Nebo for architectural visualization, 3D rendering, BIM, walkthrough video, or brand design. Based in Madeira, Portugal. Available for remote projects worldwide." },
     ],
     links: [{ rel: "canonical", href: `${site.url}/hire` }],
   }),

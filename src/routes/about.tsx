@@ -8,14 +8,14 @@ import { skills, software, experience, certifications } from "@/lib/content";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — Alex Nebo" },
+      { title: "About Alex Nebo — Architectural Designer & 3D Visualizer, Madeira Portugal" },
       {
         name: "description",
         content:
-          "Multidisciplinary creative professional based in Madeira, Portugal — biography, design philosophy, skills, and software stack.",
+          "Meet Alex Nebo — multidisciplinary architectural designer and 3D visualizer based in Madeira, Portugal. Architecture, rendering, BIM, brand design, and AI creative work. Available for remote projects worldwide.",
       },
-      { property: "og:title", content: "About — Alex Nebo" },
-      { property: "og:description", content: "Biography, philosophy, skills, and software stack." },
+      { property: "og:title", content: "About Alex Nebo — Architectural Designer & Visualizer, Madeira" },
+      { property: "og:description", content: "Architectural designer and 3D visualizer based in Madeira, Portugal. Specialising in visualization, BIM, interior & exterior design, and AI creative work." },
       { property: "og:image", content: `${site.url}${portrait}` },
       { name: "twitter:image", content: `${site.url}${portrait}` },
     ],

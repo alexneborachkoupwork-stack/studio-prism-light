@@ -15,17 +15,11 @@ interface ShowcaseSlide {
 const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
 
 const SLIDE_DEFS: { discipline: string; navLabel: string; slug: string }[] = [
-  { discipline: "Architectural Design",  navLabel: "Architecture", slug: "villa-monolith"      },
-  { discipline: "Interior Design",       navLabel: "Interior",     slug: "nadir-interior"      },
-  { discipline: "Exterior Design",       navLabel: "Exterior",     slug: "horizon-dusk"        },
-  { discipline: "BIM / CAD Engineering", navLabel: "BIM",          slug: "structural-index"    },
-  { discipline: "3D Modeling",           navLabel: "3D Model",     slug: "technical-artifacts" },
-  { discipline: "3D Rendering",          navLabel: "Rendering",    slug: "lunar-pavilion"      },
-  { discipline: "Photo Work",            navLabel: "Photo",        slug: "shadow-study"        },
-  { discipline: "Brand Design",          navLabel: "Brand",        slug: "aethel-identity"     },
-  { discipline: "Graphic Design",        navLabel: "Graphic",      slug: "forma-type"          },
-  { discipline: "AI Image Generation",   navLabel: "AI Image",     slug: "latent-spaces"       },
-  { discipline: "AI Video Editing",      navLabel: "AI Video",     slug: "synthetic-landscapes"},
+  { discipline: "Architectural Design", navLabel: "Architecture", slug: "villa-monolith"  },
+  { discipline: "Exterior Design",      navLabel: "Exterior",     slug: "horizon-dusk"    },
+  { discipline: "Interior Design",      navLabel: "Interior",     slug: "nadir-interior"  },
+  { discipline: "3D Rendering",         navLabel: "Rendering",    slug: "lunar-pavilion"  },
+  { discipline: "Photowork",            navLabel: "Photo",        slug: "shadow-study"    },
 ];
 
 const slides: ShowcaseSlide[] = SLIDE_DEFS.flatMap(({ slug, ...rest }) => {

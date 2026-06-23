@@ -275,6 +275,7 @@ export const project = defineType({
               title: "Columns",
               options: {
                 list: [
+                  { title: "1 column", value: 1 },
                   { title: "2 columns", value: 2 },
                   { title: "3 columns", value: 3 },
                 ],

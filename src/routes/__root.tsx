@@ -90,19 +90,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Multidisciplinary creative studio in Madeira, Portugal — architecture, 3D visualization, brand design, and AI-powered creativity.",
       },
       { name: "author", content: "Alex Nebo" },
-      { property: "og:title", content: "Alex Nebo — Creative Director & Architectural Designer" },
+      { property: "og:title", content: "Alex Nebo — Architectural Visualization & 3D Rendering · Madeira" },
       {
         property: "og:description",
         content:
-          "Architecture, visualization, branding, and AI creative services from Madeira, Portugal.",
+          "Madeira-based architectural designer and visualizer. Photorealistic 3D rendering, interior & exterior design, BIM, walkthroughs, and AI-powered creative work.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Alex Nebo Studio" },
+      { property: "og:locale", content: "en_US" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:creator", content: "@alexnebo" },
+      { name: "geo.region", content: "PT-30" },
+      { name: "geo.placename", content: "Madeira, Portugal" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "sitemap", type: "application/xml", href: "/sitemap.xml" },
     ],
   }),
   shellComponent: RootShell,
@@ -111,11 +116,77 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+const schemaOrg = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://studio.maillab.live/#person",
+      name: "Alex Nebo",
+      alternateName: "Oleksandr Neborachko",
+      url: "https://studio.maillab.live",
+      image: "https://studio.maillab.live/portrait.jpg",
+      jobTitle: "Architectural Designer & Visualizer",
+      description:
+        "Multidisciplinary architectural designer and 3D visualizer based in Madeira, Portugal. Specialising in architectural visualization, 3D rendering, interior & exterior design, BIM/CAD, and AI creative work.",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Madeira",
+        addressCountry: "PT",
+      },
+      sameAs: [
+        "https://linkedin.com/in/alex-neborachko-3b6a89388",
+      ],
+      knowsAbout: [
+        "Architectural Visualization",
+        "3D Rendering",
+        "Interior Design",
+        "Exterior Design",
+        "BIM Engineering",
+        "3D Modeling",
+        "3D Walkthrough Video",
+        "Brand Design",
+        "Graphic Design",
+        "AI Image Generation",
+        "Photography",
+      ],
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://studio.maillab.live/#studio",
+      name: "Alex Nebo Studio",
+      url: "https://studio.maillab.live",
+      founder: { "@id": "https://studio.maillab.live/#person" },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Madeira",
+        addressCountry: "PT",
+      },
+      areaServed: "Worldwide",
+      serviceType: [
+        "Architectural Visualization",
+        "3D Rendering",
+        "Interior Design",
+        "Exterior Design",
+        "BIM Documentation",
+        "3D Walkthrough Video",
+        "Brand Identity Design",
+        "AI Creative Services",
+      ],
+      priceRange: "$$",
+    },
+  ],
+};
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaOrg) }}
+        />
       </head>
       <body>
         {children}

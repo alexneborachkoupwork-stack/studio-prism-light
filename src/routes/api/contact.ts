@@ -34,7 +34,7 @@ export const APIRoute = createAPIFileRoute("/api/contact")({
     }
 
     const { error } = await resend.emails.send({
-      from: "Studio Website <noreply@maillab.live>",
+      from: "Alex Nebo Studio <no-reply@maillab.live>",
       to: "stormofelysium@gmail.com",
       replyTo: email,
       subject: `New enquiry from ${name}${company ? ` · ${company}` : ""}`,

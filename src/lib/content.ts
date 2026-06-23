@@ -18,12 +18,10 @@ import technical from "@/assets/project-technical.png";
 import exterior from "@/assets/project-exterior.png";
 import aiart from "@/assets/project-aiart.jpg";
 import brand from "@/assets/project-brand.jpg";
-import bim from "@/assets/project-bim.jpg";
 import photo from "@/assets/project-photo.jpg";
-import hero from "@/assets/hero.png";
 import rendering from "@/assets/project-rendering.jpg";
-import aivideoposter from "@/assets/project-aivideo-poster.jpg";
-import aivideo from "@/assets/project-aivideo.mp4";
+import aiposter from "@/assets/project-aiposter.jpg";
+import walkthrough from "@/assets/project-walkthrough.mp4";
 
 export type Category =
   | "Architecture"
@@ -36,7 +34,8 @@ export type Category =
   | "Brand"
   | "Graphic"
   | "AI Art"
-  | "AI Video";
+  | "AI Poster"
+  | "3D Walkthrough Video";
 
 export interface Project {
   slug: string;
@@ -163,21 +162,6 @@ export const projects: Project[] = [
     aspect: "aspect-square",
   },
   {
-    slug: "structural-index",
-    title: "Structural Index",
-    category: "BIM/CAD",
-    meta: "BIM Engineering / Documentation",
-    year: 2024,
-    client: "Ilha Construções",
-    software: ["Revit", "AutoCAD", "Navisworks"],
-    image: bim,
-    description:
-      "Complete BIM documentation package for a mixed-use development in Funchal. The model coordinated architectural, structural, and MEP systems across 14 floors, with clash detection run in Navisworks before each construction phase. Final deliverables included IFC exports and a full technical drawing set.",
-    tags: ["Mixed-Use", "BIM", "Coordination", "Madeira"],
-    span: "md",
-    aspect: "aspect-[16/9]",
-  },
-  {
     slug: "shadow-study",
     title: "Shadow Study",
     category: "Photography",
@@ -208,35 +192,35 @@ export const projects: Project[] = [
     aspect: "aspect-[16/10]",
   },
   {
-    slug: "forma-type",
-    title: "Forma Type",
-    category: "Graphic",
-    meta: "Graphic Design / Editorial",
-    year: 2024,
-    client: "Forma Magazine",
-    software: ["InDesign", "Illustrator", "Figma"],
-    image: hero,
-    description:
-      "Art direction and graphic design for a biannual architecture and design magazine. The layout system was built around a modular 12-column grid with generous margins and a strict typographic hierarchy. Each issue uses a single accent color — this edition: raw sienna. Delivered as press-ready PDF and digital edition.",
-    tags: ["Editorial", "Typography", "Magazine", "Grid"],
-    span: "md",
-    aspect: "aspect-[16/9]",
-  },
-  {
     slug: "synthetic-landscapes",
     title: "Synthetic Landscapes",
-    category: "AI Video",
-    meta: "AI Video Production / Creative Direction",
+    category: "AI Poster",
+    meta: "AI Poster / Creative Direction",
     year: 2025,
     client: "Self-Initiated",
-    software: ["Runway", "Midjourney", "Photoshop"],
-    image: aivideoposter,
-    video: aivideo,
+    software: ["Midjourney", "Stable Diffusion", "Photoshop"],
+    image: aiposter,
     description:
-      "A 3-minute AI video piece exploring the boundary between architectural rendering and landscape painting. Each frame began as a high-resolution Midjourney composition, then animated through Runway's motion control tools. The soundtrack was composed to match the pacing of structural reveals. Premiered at a Lisbon digital arts screening.",
-    tags: ["Video", "AI", "Experimental", "Motion"],
+      "A self-initiated AI poster series exploring synthetic architectural imagery — each piece generated through a custom workflow combining Midjourney prompting and Stable Diffusion refinement, then finished in Photoshop. The work probes the aesthetic boundary between photorealistic rendering and generative hallucination.",
+    tags: ["AI", "Poster", "Generative", "Experimental"],
     span: "tall",
     aspect: "aspect-[4/5]",
+  },
+  {
+    slug: "walkthrough-01",
+    title: "Walkthrough 01",
+    category: "3D Walkthrough Video",
+    meta: "3D Walkthrough Video / Animation",
+    year: 2025,
+    client: "Self-Initiated",
+    software: ["3ds Max", "V-Ray", "After Effects"],
+    image: aiposter,
+    video: walkthrough,
+    description:
+      "A cinematic 3D walkthrough exploring spatial sequence and material atmosphere. Modeled and animated in 3ds Max, rendered in V-Ray, and finished in After Effects. The piece demonstrates full architectural animation capabilities — from concept camera choreography to final grade.",
+    tags: ["Walkthrough", "Animation", "3D", "Cinematic"],
+    span: "wide",
+    aspect: "aspect-[16/9]",
   },
 ];
 
@@ -252,7 +236,8 @@ export const portfolioFilters = [
   "Brand",
   "Graphic",
   "AI Art",
-  "AI Video",
+  "AI Poster",
+  "3D Walkthrough Video",
 ] as const;
 
 export interface Service {

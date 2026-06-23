@@ -1,23 +1,38 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { createServerFn } from "@tanstack/react-start";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { HeroScrollShowcase } from "@/components/HeroScrollShowcase";
 import { site } from "@/lib/site";
 import { projects, services, processSteps, testimonials } from "@/lib/content";
+import { getFeaturedProjects, toDisplayProject, type DisplayProject } from "@/lib/sanity";
+
+const fetchFeatured = createServerFn({ method: "GET" }).handler(async () => {
+  try {
+    const raw = await getFeaturedProjects();
+    return raw.length > 0 ? raw.map(toDisplayProject) : null;
+  } catch {
+    return null;
+  }
+});
 
 export const Route = createFileRoute("/")({
+  loader: async () => {
+    const sanityFeatured = await fetchFeatured();
+    return { sanityFeatured };
+  },
   head: () => ({
     meta: [
-      { title: "Alex Nebo — Creative Director & Architectural Designer" },
+      { title: "Alex Nebo — Architectural Visualization & 3D Rendering · Madeira, Portugal" },
       {
         name: "description",
         content:
-          "Vision-first creative studio in Madeira, Portugal. Architecture, 3D visualization, brand design, and AI-powered creativity.",
+          "Madeira-based architectural designer and 3D visualizer. Photorealistic rendering, interior & exterior design, BIM, 3D walkthroughs, and AI-powered creative work. Available worldwide.",
       },
-      { property: "og:title", content: "Alex Nebo — Creative Studio, Madeira" },
+      { property: "og:title", content: "Alex Nebo — Architectural Visualization & 3D Rendering · Madeira" },
       {
         property: "og:description",
-        content: "Architecture, visualization, branding, and AI creative services.",
+        content: "Photorealistic 3D rendering, architectural visualization, interior & exterior design, BIM, and AI creative services from Madeira, Portugal.",
       },
       ...(projects[0] ? [
         { property: "og:image", content: `${site.url}${projects[0].image}` },
@@ -29,9 +44,22 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const featured = projects.slice(0, 4);
+const HERO_SLUGS = new Set([
+  "villa-monolith",
+  "horizon-dusk",
+  "nadir-interior",
+  "lunar-pavilion",
+  "shadow-study",
+]);
+const featured = projects.filter((p) => !HERO_SLUGS.has(p.slug));
 
 function Home() {
+  const { sanityFeatured } = Route.useLoaderData();
+
+  // Use Sanity featured projects when available; fall back to static non-hero projects
+  type AnyProject = DisplayProject | (typeof projects)[number];
+  const featured: AnyProject[] = sanityFeatured ?? projects.filter((p) => !HERO_SLUGS.has(p.slug));
+
   return (
     <>
       {/* Hero — scroll-driven showcase */}
@@ -52,30 +80,34 @@ function Home() {
           </Link>
         </Reveal>
 
-        <div className="grid grid-cols-1 gap-x-12 gap-y-20 md:grid-cols-12">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-2">
           {featured.map((project, i) => {
-            const colSpan =
-              project.span === "wide"
-                ? "md:col-span-8"
-                : project.span === "md"
-                  ? "md:col-span-7"
-                  : project.span === "tall"
-                    ? "md:col-span-5"
-                    : "md:col-span-4 md:self-center";
             return (
-              <Reveal key={project.slug} className={colSpan} delay={i * 80}>
+              <Reveal key={project.slug} delay={i * 80}>
                 <Link
                   to="/portfolio/$slug"
                   params={{ slug: project.slug }}
                   className="group block cursor-pointer"
                 >
                   <div className="overflow-hidden bg-secondary">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      loading="lazy"
-                      className={`w-full ${project.aspect} object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105`}
-                    />
+                    {project.video ? (
+                      <video
+                        src={project.video}
+                        poster={project.image}
+                        muted
+                        loop
+                        playsInline
+                        autoPlay
+                        className="w-full aspect-[4/3] object-cover"
+                      />
+                    ) : (
+                      <img
+                        src={project.image}
+                        alt={`${project.title} — ${project.category} by Alex Nebo`}
+                        loading="lazy"
+                        className="w-full aspect-[4/3] object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
+                      />
+                    )}
                   </div>
                   <div className="mt-5 flex items-start justify-between">
                     <div>

@@ -8,7 +8,7 @@ import { getProjects, getProject, toDisplayProject, type DisplayProject } from "
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const fetchProjectPage = createServerFn({ method: "GET" })
+const fetchProjectPage = createServerFn({ method: "POST" })
   .validator((slug: string) => slug)
   .handler(async ({ data: slug }) => {
     const [allResult, oneResult] = await Promise.allSettled([
@@ -20,8 +20,9 @@ const fetchProjectPage = createServerFn({ method: "GET" })
     if (oneResult.status === "rejected") console.error("[getProject]", oneResult.reason);
 
     const rawAll = allResult.status === "fulfilled" ? allResult.value : [];
+    // Fall back to list entry if getProject threw OR returned null (e.g. CDN miss, slug mismatch)
     const rawOne =
-      oneResult.status === "fulfilled"
+      oneResult.status === "fulfilled" && oneResult.value !== null
         ? oneResult.value
         : rawAll.find((p) => p.slug === slug) ?? null;
 
@@ -45,6 +46,65 @@ export const Route = createFileRoute("/portfolio/$slug")({
   }),
   component: ProjectDetail,
 });
+
+type BodyBlock = { _type: string; _key?: string; [key: string]: unknown };
+type BodySegment =
+  | { type: "text"; blocks: unknown[] }
+  | { type: "gallery"; block: BodyBlock };
+
+function splitBody(body: unknown[]): BodySegment[] {
+  const segments: BodySegment[] = [];
+  let textBuffer: unknown[] = [];
+  for (const block of body) {
+    const b = block as BodyBlock;
+    if (b._type === "gallery") {
+      if (textBuffer.length > 0) {
+        segments.push({ type: "text", blocks: textBuffer });
+        textBuffer = [];
+      }
+      segments.push({ type: "gallery", block: b });
+    } else {
+      textBuffer.push(block);
+    }
+  }
+  if (textBuffer.length > 0) segments.push({ type: "text", blocks: textBuffer });
+  return segments;
+}
+
+type GalleryImage = { _key?: string; caption?: string; asset?: { url?: string; _id?: string } };
+
+function ProjectGallery({ block }: { block: BodyBlock }) {
+  const images = ((block.images ?? []) as GalleryImage[]).filter((img) => !!img?.asset);
+  if (images.length === 0) return null;
+  const cols = (block.columns as number) ?? 2;
+  const colClass =
+    cols === 3 ? "grid-cols-1 sm:grid-cols-3" :
+    cols === 2 ? "grid-cols-1 sm:grid-cols-2" :
+    "grid-cols-1";
+  return (
+    <Reveal>
+      <div className={`grid gap-1 ${colClass}`}>
+        {images.map((img, i) => (
+          <figure key={img._key ?? i}>
+            <div className="overflow-hidden bg-secondary">
+              <img
+                src={img.asset?.url ?? ""}
+                alt={img.caption ?? ""}
+                loading="lazy"
+                className="w-full object-cover"
+              />
+            </div>
+            {img.caption && (
+              <p className="mt-2 px-4 font-mono text-[9px] uppercase tracking-[0.1em] opacity-40">
+                {img.caption}
+              </p>
+            )}
+          </figure>
+        ))}
+      </div>
+    </Reveal>
+  );
+}
 
 function ProjectDetail() {
   const { slug } = Route.useParams();
@@ -261,12 +321,18 @@ function ProjectDetail() {
       )}
 
       {/* ── Rich body (Portable Text) ─────────────────────────────────────── */}
-      {hasBody && (
-        <section className="px-6 pb-24 md:px-10 md:pb-32 lg:px-16">
-          <div className="mx-auto max-w-3xl">
-            <PortableTextRenderer value={project.body!} />
-          </div>
-        </section>
+      {hasBody && splitBody(project.body!).map((seg, i) =>
+        seg.type === "gallery" ? (
+          <section key={i} className="w-full">
+            <ProjectGallery block={seg.block} />
+          </section>
+        ) : (
+          <section key={i} className="px-6 pb-16 pt-4 md:px-10 md:pb-24 lg:px-16">
+            <div className="mx-auto max-w-3xl">
+              <PortableTextRenderer value={seg.blocks} />
+            </div>
+          </section>
+        )
       )}
 
       {/* ── Client testimonial ───────────────────────────────────────────── */}

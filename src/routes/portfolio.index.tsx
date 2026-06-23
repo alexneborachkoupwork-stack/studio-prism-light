@@ -25,14 +25,14 @@ export const Route = createFileRoute("/portfolio/")({
   },
   head: () => ({
     meta: [
-      { title: "Portfolio — Alex Nebo" },
+      { title: "Portfolio — Architectural Visualization, 3D Rendering & Design · Alex Nebo" },
       {
         name: "description",
         content:
-          "Selected works across architecture, interior, 3D rendering, BIM, branding, photography, and AI art.",
+          "Selected works in architectural visualization, 3D rendering, interior & exterior design, BIM documentation, 3D walkthrough video, brand identity, and AI art — by Alex Nebo, Madeira, Portugal.",
       },
-      { property: "og:title", content: "Portfolio — Alex Nebo" },
-      { property: "og:description", content: "A cross-disciplinary archive of selected projects." },
+      { property: "og:title", content: "Portfolio — Architectural Visualization & 3D Rendering · Alex Nebo" },
+      { property: "og:description", content: "Selected architectural visualization and design works by Alex Nebo — photorealistic rendering, interior & exterior design, BIM, and AI creative projects." },
     ],
     links: [{ rel: "canonical", href: `${site.url}/portfolio` }],
   }),
@@ -139,7 +139,7 @@ function Portfolio() {
                   <div className="overflow-hidden bg-secondary">
                     <img
                       src={project.image}
-                      alt={project.title}
+                      alt={`${project.title} — ${project.category} by Alex Nebo`}
                       loading="lazy"
                       className={cn("w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105", project.aspect)}
                     />

@@ -35,25 +35,28 @@ const components: PortableTextComponents = {
     ),
   },
   types: {
-    imageBlock: ({ value }) => (
-      <Reveal>
-        <figure className={value.fullBleed ? "-mx-6 md:-mx-10 lg:-mx-16" : undefined}>
-          <div className={`overflow-hidden bg-secondary ${value.aspect ?? "aspect-[16/10]"}`}>
-            <img
-              src={urlFor(value).width(1800).url()}
-              alt={value.caption ?? ""}
-              loading="lazy"
-              className="h-full w-full object-cover"
-            />
-          </div>
-          {value.caption && (
-            <figcaption className="mt-3 px-1 font-mono text-[10px] uppercase tracking-[0.15em] opacity-40">
-              {value.caption}
-            </figcaption>
-          )}
-        </figure>
-      </Reveal>
-    ),
+    imageBlock: ({ value }) => {
+      if (!value?.asset) return null;
+      return (
+        <Reveal>
+          <figure className={value.fullBleed ? "-mx-6 md:-mx-10 lg:-mx-16" : undefined}>
+            <div className={`overflow-hidden bg-secondary ${value.aspect ?? "aspect-[16/10]"}`}>
+              <img
+                src={urlFor(value).width(1800).url()}
+                alt={value.caption ?? ""}
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            {value.caption && (
+              <figcaption className="mt-3 px-1 font-mono text-[10px] uppercase tracking-[0.15em] opacity-40">
+                {value.caption}
+              </figcaption>
+            )}
+          </figure>
+        </Reveal>
+      );
+    },
 
     videoBlock: ({ value }) => (
       <Reveal>
@@ -73,33 +76,54 @@ const components: PortableTextComponents = {
       </Reveal>
     ),
 
-    gallery: ({ value }) => (
-      <Reveal>
-        <div
-          className={`grid gap-3 ${value.columns === 3 ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-1 sm:grid-cols-2"}`}
-        >
-          {(value.images ?? []).map(
-            (img: { _key: string; caption?: string; asset?: unknown }, i: number) => (
-              <figure key={img._key ?? i}>
-                <div className="overflow-hidden bg-secondary">
-                  <img
-                    src={urlFor(img).width(900).url()}
-                    alt={img.caption ?? ""}
-                    loading="lazy"
-                    className="aspect-[4/3] w-full object-cover transition-transform duration-[1200ms] ease-out hover:scale-105"
-                  />
-                </div>
-                {img.caption && (
-                  <figcaption className="mt-2 font-mono text-[9px] uppercase tracking-[0.1em] opacity-40">
-                    {img.caption}
-                  </figcaption>
-                )}
-              </figure>
-            ),
-          )}
-        </div>
-      </Reveal>
-    ),
+    gallery: ({ value }) => {
+      type GalleryImage = {
+        _key: string;
+        caption?: string;
+        asset?: { url?: string; _id?: string; _ref?: string };
+      };
+      const images = (value.images ?? []).filter(
+        (img: GalleryImage) => !!img?.asset,
+      );
+      if (images.length === 0) return null;
+      const colClass =
+        value.columns === 3
+          ? "grid-cols-1 sm:grid-cols-3"
+          : value.columns === 2
+            ? "grid-cols-1 sm:grid-cols-2"
+            : "grid-cols-1";
+      return (
+        <Reveal>
+          <div className={`grid gap-3 ${colClass}`}>
+            {images.map((img: GalleryImage, i: number) => {
+              // Use expanded asset URL directly; fall back to urlFor for ref-only assets
+              const src =
+                img.asset?.url ??
+                urlFor({ asset: { _ref: img.asset?._id ?? img.asset?._ref ?? "" } })
+                  .width(1400)
+                  .url();
+              return (
+                <figure key={img._key ?? i}>
+                  <div className="overflow-hidden bg-secondary">
+                    <img
+                      src={src}
+                      alt={img.caption ?? ""}
+                      loading="lazy"
+                      className="w-full object-cover"
+                    />
+                  </div>
+                  {img.caption && (
+                    <figcaption className="mt-2 font-mono text-[9px] uppercase tracking-[0.1em] opacity-40">
+                      {img.caption}
+                    </figcaption>
+                  )}
+                </figure>
+              );
+            })}
+          </div>
+        </Reveal>
+      );
+    },
 
     statGrid: ({ value }) => (
       <Reveal>
